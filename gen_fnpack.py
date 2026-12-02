@@ -75,6 +75,15 @@ BUG_REPORT_URL = f"https://github.com/{REPO}/issues"
 
 SOURCE_NAME_SUFFIX = "fnOS 应用源"
 
+# FluxDown Release body starts with a generated install/download block. The
+# official FluxDown website removes it and selects the Chinese notes when
+# language markers are present; keep the same visible changelog in FnDepot.
+FLUX_RELEASE_HEADER_RE = re.compile(
+    r"<!-- fluxdown:release:begin[^>]*-->[\s\S]*?"
+    r"<!-- fluxdown:release:end -->\n*"
+)
+FLUX_LANG_MARKER_RE = re.compile(r"<!--\s*fluxdown:lang:(zh|en)\s*-->")
+
 
 # ---------------- 多应用源定义 ----------------
 # 每个应用一份 spec。新增应用只需在 APP_SPECS 里追加一项，
@@ -246,6 +255,7 @@ APP_SPECS = [
         "install_type": "",
         "is_docker": False,
         "service_port": "17800",
+        "changelog_source": "fluxdown",
         "keep_versions": KEEP_VERSIONS,
     },
 ]
@@ -360,6 +370,39 @@ def norm_version(tag, name):
     return v
 
 
+def official_changelog(spec, body, fallback):
+    """Mirror FluxDown's Chinese website notes; leave other sources unchanged.
+
+    The official site strips paired release headers, selects the last zh
+    section (or the whole body if zh is absent), then removes HTML comments
+    and normalizes line endings before rendering Markdown. Keep that Markdown
+    as text: FnDepot's historical version view does not render HTML.
+    """
+    raw = (body or "").strip()
+    if spec.get("changelog_source") != "fluxdown":
+        return raw or fallback
+
+    clean = FLUX_RELEASE_HEADER_RE.sub("", raw)
+    if re.search(r"<!--\s*fluxdown:release:(?:begin|end)\b", clean):
+        print(f"::warning::FluxDown 发布头部未配对，保留剩余正文：{fallback}",
+              file=sys.stderr)
+    matches = list(FLUX_LANG_MARKER_RE.finditer(clean))
+    sections = {}
+    for i, match in enumerate(matches):
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(clean)
+        sections[match.group(1)] = clean[match.end():end].strip()
+    # The official zh selector uses nullish fallback, not truthiness: an
+    # explicitly empty zh section must not silently turn into English notes.
+    if "zh" in sections:
+        clean = sections["zh"]
+    clean = re.sub(r"<!--[\s\S]*?-->", "", clean)
+    clean = clean.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not clean:
+        print(f"::warning::FluxDown 官方更新日志为空，回退发布页：{fallback}",
+              file=sys.stderr)
+    return clean or fallback
+
+
 def arch_entries(spec):
     """spec 声明的架构清单；老 spec 只有 arch_key，视为单一架构、按第一个 .fpk 取名。"""
     return spec.get("arch_assets") or [{"arch": spec["arch_key"]}]
@@ -426,7 +469,9 @@ def fetch_releases(spec, limit):
                 "packages": pkgs,
                 "updated_at": rel.get("published_at"),
                 "asset_updated_at": upd,
-                "changelog": (rel.get("body") or "").strip() or f"见 {rel['html_url']}",
+                "changelog": official_changelog(
+                    spec, rel.get("body"), f"见 {rel['html_url']}"
+                ),
                 "html_url": rel["html_url"],
             }
         )
@@ -555,7 +600,10 @@ def build(entries, owner):
         releases = {}
         for r in rels:
             releases[r["version"]] = {
-                "changelog": r["changelog"][:2000],
+                "changelog": (
+                    r["changelog"] if spec.get("changelog_source") == "fluxdown"
+                    else r["changelog"][:2000]
+                ),
                 "updated_at": r["updated_at"],
                 "packages": {
                     arch: {
