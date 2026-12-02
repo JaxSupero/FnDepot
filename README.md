@@ -1,7 +1,7 @@
-# FnDepot 应用源 · Hermes Studio / Ekko Studio / 抖音 SparkFlow / Octop
+# FnDepot 应用源 · Hermes Studio / Ekko Studio / 抖音 SparkFlow / Octop / FluxDown
 
 符合 [FnDepot 外部应用源 V2 规范](https://github.com/EWEDLCM/FnDepot/blob/main/README.md) 的第三方应用源，
-收录 **Hermes Studio**、**Ekko Studio**、**抖音 SparkFlow** 与 **Octop** 在 fnOS（飞牛）上的 FPK 安装包。
+收录 **Hermes Studio**、**Ekko Studio**、**抖音 SparkFlow**、**Octop** 与 **FluxDown Server** 在 fnOS（飞牛）上的 FPK 安装包。
 
 ## 在客户端中添加本源
 
@@ -23,6 +23,7 @@ https://github.com/<你的用户名>/FnDepot
 | 抖音 SparkFlow | `douyin_sparkflow` | x86 | [JaxSupero](https://github.com/JaxSupero/douyin-sparkflow-fpk) | [halfwaystudent/douyin-sparkflow](https://github.com/halfwaystudent/douyin-sparkflow) |
 | Octop（Docker 版） | `octop` | all（容器按本机架构拉镜像） | [TencentCloud](https://github.com/TencentCloud/Octop) | 同左（官方自打包） |
 | Octop 本地版 | `octop-native` | x86 + arm64 | [TencentCloud](https://github.com/TencentCloud/Octop) | 同左（官方自打包） |
+| FluxDown Server | `fluxdown` | x86 | [zerx-lab](https://github.com/zerx-lab/FluxDown) | [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) |
 
 Octop 的上游一个 Release 里挂三个 FPK（`Octop-fnos-docker-*`、`Octop-fnos-native-*`、
 `Octop-fnos-native-arm64-*`），因此拆成两个 appname 收录，本地版一个 appname 下同时给
@@ -33,7 +34,7 @@ Octop 的 tag 形如 `v1.0.3b1`，`b1` 前没有连字符，不是合法 SemVer�
 `norm_version` 会把它规范化成 `1.0.3-b1` 作为 `releases` 的键（下载地址、size、sha256 不变）。
 
 本仓库不托管任何 FPK 文件，只提供索引。安装包直接从各自的 GitHub Releases 下载，
-因此包体（Hermes Studio 约 330MB/版本、Ekko Studio 约 258MiB/版本、抖音 SparkFlow 约 711MB/版本）不会占本仓库空间。
+因此包体（Hermes Studio 约 330MB/版本、Ekko Studio 约 258MiB/版本、抖音 SparkFlow 约 711MB/版本、FluxDown 约 36MB/版本）不会占本仓库空间。
 
 ### 新增收录一个应用
 
@@ -63,11 +64,17 @@ Ekko Studio 的 FPK 也仅支持 x86_64，使用 `platform = ["x86"]` 与 `packa
 首次获取 Agent / Runtime 需要联网。默认 Web 端口为 `8648`；首次登录后应立即修改默认密码，
 升级默认保留配置、凭据及已下载运行时。上游采用 Business Source License 1.1，第三方打包不授予额外商用权。
 
+FluxDown 官方同时发布 `fnos-x64.fpk` 与 `fnos-arm64.fpk`；本源按要求**只收录 x86**，
+使用 `platform = ["x86"]`、`packages.x86`，资产正则严格匹配 `-fnos-x64.fpk`，不会把 ARM 包混入索引。
+FPK 的 `appname` 为 `fluxdown`，默认端口 `17800`，以 `package` 用户运行；首次启动会在应用共享目录生成
+`FluxDown-setup-code.txt`，完成初始化后设置访问密钥。上游采用 AGPL-3.0，并提供可选的匿名统计与 CDN 测速网络，
+安装和对外开放前请先阅读官方隐私说明。
+
 ## fnpack.json 为什么是自动生成的
 
 veenyi/Fnos-Hermes-Studio 配置了 `auto-update.yml`，**每天自动发版**；JaxSupero/douyin-sparkflow-fpk
-则在检测到上游新 commit 时自动递增版本并重新构建。由于 FnDepot 客户端在 `sha256` 存在时会**强制校验**，
-手动维护的索引必然在数天内失效。
+则在检测到上游新 commit 时自动递增版本并重新构建；FluxDown 官方 Releases 同时发布稳定版与候选版，并提供
+x86 与 ARM 两种 fnOS FPK。由于 FnDepot 客户端在 `sha256` 存在时会**强制校验**，手动维护的索引必然在数天内失效。
 
 本仓库的 `fnpack.json` 由 `gen_fnpack.py` 生成，并由 NAS 侧每 5 分钟同步一次（Actions 为备用）：
 
@@ -210,7 +217,8 @@ FnDepot/
 ## 规范遵循说明
 
 - `schema_version` 为字符串 `"2"`
-- `apps` 的键（`hermes-studio`、`ekko-studio`、`douyin_sparkflow`、`octop`、`octop-native`）与各自 FPK manifest 中的 `appname` 完全一致（区分大小写）
+- `apps` 的键（`hermes-studio`、`ekko-studio`、`douyin_sparkflow`、`octop`、`octop-native`、`fluxdown`）与各自 FPK manifest 中的 `appname` 完全一致（区分大小写）
+- FluxDown Server 只收录官方 x86_64 FPK：`platform = ["x86"]`、默认端口 17800、以 package 用户运行；首次启动需在共享目录取得初始化码并设置访问密钥
 - Ekko Studio 仅支持 x86，默认端口 8648，最低 fnOS 版本 0.9.27；其 Agent / Runtime 由原版 Studio 管理，首次下载需要联网
 - `categories` 取自九个固定分类，且不超过两个
 - 每个安装包均提供 `download_url`、`size`（字节整数）与 `sha256`
@@ -220,6 +228,10 @@ FnDepot/
 
 本源由用户自行添加，仅在用户本地客户端中生效。FnDepot 官方不审核、不担保外部源中
 应用代码、安装包的安全性或稳定性。
+
+FluxDown Server FPK 由上游 zerx-lab 官方构建，仅收录 x86_64 版本，以 `package` 身份运行，默认端口 17800；
+上游采用 AGPL-3.0，首次启动需设置访问密钥，并可能按官方设置发送匿名安装/活跃统计和 CDN 测速数据。
+请在可信网络完成初始化，安装前自行阅读官方隐私说明并评估风险。
 
 Hermes Studio FPK 由第三方打包，以 `package` 身份（系统用户 `hermes-studio`）运行；
 Ekko Studio FPK 同样由第三方打包，以 `package` 身份运行，仅支持 x86_64，默认端口 8648，

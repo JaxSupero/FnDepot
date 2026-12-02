@@ -4,7 +4,7 @@
     "name": "JaxSupero 的 fnOS 应用源",
     "author": "JaxSupero",
     "homepage": "https://github.com/JaxSupero/FnDepot",
-    "description": "收录 Hermes Studio、Ekko Studio、抖音 SparkFlow、Octop、Octop 本地版 的 fnOS 原生 FPK 安装包。"
+    "description": "收录 Hermes Studio、Ekko Studio、抖音 SparkFlow、Octop、Octop 本地版、FluxDown Server 的 fnOS 原生 FPK 安装包。"
   },
   "apps": {
     "hermes-studio": {
@@ -656,6 +656,140 @@
               "download_url": "https://github.com/TencentCloud/Octop/releases/download/v1.0.2b9/Octop-fnos-native-arm64-1.0.2b9.fpk",
               "sha256": "a9aa4049018d4fe5871e81bb03506869043087a83e4c0a73ed6d83b42c247412",
               "size": 208679356
+            }
+          }
+        }
+      }
+    },
+    "fluxdown": {
+      "display_name": "FluxDown Server",
+      "desc": "FluxDown Server 是基于 Rust 的多协议下载管理器，提供 Web 管理界面、HTTP/HTTPS、FTP、BitTorrent、eD2K、HLS 与 DASH 下载，以及 aria2 兼容 API 和 MCP。<br/><br/><strong>部署说明：</strong><br/>本条目仅收录官方飞牛 fnOS x86_64 FPK；默认 Web/API 端口为 17800，数据保存到应用共享目录。首次打开需使用共享目录中的 FluxDown-setup-code.txt 完成初始化并设置访问密钥。请先在可信网络完成初始化，再通过 HTTPS 反向代理提供远程访问。<br/><br/><strong>许可与隐私：</strong>上游采用 AGPL-3.0；应用可选 FluxCloud、匿名安装/活跃统计和 CDN 测速网络，具体开关与隐私说明以官方文档为准。",
+      "platform": [
+        "x86"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "https://raw.githubusercontent.com/zerx-lab/FluxDown/main/assets/logo/fluxdown_logo.png",
+      "readme_url": "https://raw.githubusercontent.com/zerx-lab/FluxDown/main/README.zh-CN.md",
+      "bug_report_url": "https://github.com/zerx-lab/FluxDown/issues",
+      "maintainer": "zerx-lab",
+      "maintainer_url": "https://github.com/zerx-lab/FluxDown",
+      "distributor": "zerx-lab",
+      "distributor_url": "https://github.com/zerx-lab/FluxDown",
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "service_port": "17800",
+      "details_updated_at": "2026-12-02T01:20:40+00:00",
+      "releases": {
+        "0.6.9": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile,ios expected=app,extension,server,cli,mobile,ios docker=ok -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android / iOS）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.9-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.9-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.9-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.9_<arch>.ipk` + `luci-app-fluxdown_0.6.9_all.ipk` |\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.9_<arch>.apk` + `luci-app-fluxdown_0.6.9_all.apk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.9-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.9-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.9-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导。向导需要数据目录 `agent/setup-bootstrap` 里的一次性口令（Docker 为 `/data/agent/setup-bootstrap`）；无人值守部署可用 `FLUXDOWN_TOKEN` 预置并跳过向导。\n\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中",
+          "updated_at": "2026-11-27T00:43:12Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.9/FluxDown-Server-0.6.9-fnos-x64.fpk",
+              "sha256": "c4b209c706707ad81b22edd9c9a89920397992e11fdf16ef55cc478a42fc134b",
+              "size": 36025276
+            }
+          }
+        },
+        "0.6.8": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile,ios expected=app,extension,server,cli,mobile,ios docker=ok -->\r\n<details>\r\n<summary>📦 下载与安装说明（服务器 / CLI / Android / iOS）· 文件校验见 SHA256SUMS.txt</summary>\r\n\r\n## 📦 Headless 服务器：直接下载运行（免 Docker）\r\n\r\n| 平台 | 资产 |\r\n|---|---|\r\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.8-windows-{x64,arm64}.zip` |\r\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.8-macos-{x64,arm64}.tar.gz` |\r\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.8-linux-{x64,arm64}.tar.gz` |\r\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.8_<arch>.ipk` + `luci-app-fluxdown_0.6.8_all.ipk` |\r\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.8_<arch>.apk` + `luci-app-fluxdown_0.6.8_all.apk` |\r\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.8-qnap-{x64,arm64}.qpkg` |\r\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.8-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\r\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.8-fnos-{x64,arm64}.fpk` |\r\n\r\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\r\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\r\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\r\n\r\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\r\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\r\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\r\n**飞牛 fnOS**：应用中心 → 手动安装 `.fp",
+          "updated_at": "2026-11-16T12:44:40Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.8/FluxDown-Server-0.6.8-fnos-x64.fpk",
+              "sha256": "c72dc55eb56b5ca9d54f299dc4693cc112720420f55ceba877d25a287337ec64",
+              "size": 32128465
+            }
+          }
+        },
+        "0.6.7": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile,ios expected=app,extension,server,cli,mobile,ios docker=ok -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android / iOS）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.7-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.7-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.7-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.7_<arch>.ipk` + `luci-app-fluxdown_0.6.7_all.ipk` |\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.7_<arch>.apk` + `luci-app-fluxdown_0.6.7_all.apk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.7-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.7-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.7-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\n\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\n**飞牛 fnOS**：应用中心 → 手动安装 `.fpk`；x86 机型选 x64，ARM 机型选 a",
+          "updated_at": "2026-11-10T12:47:30Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.7/FluxDown-Server-0.6.7-fnos-x64.fpk",
+              "sha256": "9492469c74074ee94c5e76084f940b53cb8af591f2fba904c2b99937c6d26c09",
+              "size": 30198796
+            }
+          }
+        },
+        "0.6.6": {
+          "changelog": "<!-- fluxdown:release:begin components=app,server,cli,mobile,ios expected=app,server,cli,mobile,ios docker=ok -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android / iOS）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.6-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.6-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.6-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.6_<arch>.ipk` + `luci-app-fluxdown_0.6.6_all.ipk` |\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.6_<arch>.apk` + `luci-app-fluxdown_0.6.6_all.apk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.6-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.6-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.6-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\n\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\n**飞牛 fnOS**：应用中心 → 手动安装 `.fpk`；x86 机型选 x64，ARM 机型选 arm64。以专用应用用户 `fluxdo",
+          "updated_at": "2026-11-02T05:12:20Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.6/FluxDown-Server-0.6.6-fnos-x64.fpk",
+              "sha256": "e0d8d79c5378b6edaac3ed8122026c61209ec855060d96abee74dc8ea570d181",
+              "size": 32717586
+            }
+          }
+        },
+        "0.6.5": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile,ios expected=app,extension,server,cli,mobile,ios docker=ok -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android / iOS）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.5-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.5-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.5-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.5_<arch>.ipk` + `luci-app-fluxdown_0.6.5_all.ipk` |\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.5_<arch>.apk` + `luci-app-fluxdown_0.6.5_all.apk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.5-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.5-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.5-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\n\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\n**飞牛 fnOS**：应用中心 → 手动安装 `.fpk`；x86 机型选 x64，ARM 机型选 a",
+          "updated_at": "2026-11-01T01:27:34Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.5/FluxDown-Server-0.6.5-fnos-x64.fpk",
+              "sha256": "e2ca5ce501af47000f635624858f6ba87633b0348316504ffceec34bf4afc27e",
+              "size": 38626064
+            }
+          }
+        },
+        "0.6.4": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile,ios expected=app,extension,server,cli,mobile,ios docker=ok -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android / iOS）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.4-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.4-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.4-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.4_<arch>.ipk` + `luci-app-fluxdown_0.6.4_all.ipk` |\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.4_<arch>.apk` + `luci-app-fluxdown_0.6.4_all.apk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.4-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.4-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.4-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\n\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\n**飞牛 fnOS**：应用中心 → 手动安装 `.fpk`；x86 机型选 x64，ARM 机型选 a",
+          "updated_at": "2026-10-30T16:12:34Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.4/FluxDown-Server-0.6.4-fnos-x64.fpk",
+              "sha256": "b48e91d70b8c0f739c48e44241c60af839cd65c253f4e9874fb290318e88b53b",
+              "size": 38287351
+            }
+          }
+        },
+        "0.6.3": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile expected=app,extension,server,cli,mobile docker=ok -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.3-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.3-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.3-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.3_<arch>.ipk` + `luci-app-fluxdown_0.6.3_all.ipk` |\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.3_<arch>.apk` + `luci-app-fluxdown_0.6.3_all.apk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.3-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.3-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.3-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\n\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\n**飞牛 fnOS**：应用中心 → 手动安装 `.fpk`；x86 机型选 x64，ARM 机型选 arm64。以专用应用用户 `",
+          "updated_at": "2026-10-24T14:34:40Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.3/FluxDown-Server-0.6.3-fnos-x64.fpk",
+              "sha256": "63af554616292f6a21acef099ef822d5cf2a99d884c12ee9186787f7541a5016",
+              "size": 30823191
+            }
+          }
+        },
+        "0.6.2": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile expected=app,extension,server,cli,mobile docker=ok -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.2-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.2-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.2-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.2_<arch>.ipk` + `luci-app-fluxdown_0.6.2_all.ipk` |\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.2_<arch>.apk` + `luci-app-fluxdown_0.6.2_all.apk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.2-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.2-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.2-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\n\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\n**飞牛 fnOS**：应用中心 → 手动安装 `.fpk`；x86 机型选 x64，ARM 机型选 arm64。以专用应用用户 `",
+          "updated_at": "2026-10-24T07:05:59Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.2/FluxDown-Server-0.6.2-fnos-x64.fpk",
+              "sha256": "bcc5ecd439b4143e891206143973bbdca11aa8ae49c735bb662fd69a3b14c41a",
+              "size": 30352056
+            }
+          }
+        },
+        "0.6.1": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.1-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.1-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.1-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由 24.10 及更早（opkg，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.1_<arch>.ipk` + `luci-app-fluxdown_0.6.1_all.ipk` |\n| OpenWrt 软路由 25.12 起（apk，x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.1_<arch>.apk` + `luci-app-fluxdown_0.6.1_all.apk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.1-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.1-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.1-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\n\n**OpenWrt**：24.10 及更早用 `opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`；25.12 起用 `apk add --allow-untrusted fluxdown-server_*.apk luci-app-fluxdown_*.apk`（包未用 OpenWrt 官方密钥签名）。`<arch>` 取路由器 `/etc/apk/arch`（或 `opkg print-architecture`）中的架构名。LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\n**飞牛 fnOS**：应用中心 → 手动安装 `.fpk`；x86 机型选 x64，ARM 机型选 arm64。以专用应用用户 `fluxdown` 运行，默认保存到安装时创建的 `fluxdown` 共享文件夹，其他目录在应用设置",
+          "updated_at": "2026-10-23T05:59:13Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.1/FluxDown-Server-0.6.1-fnos-x64.fpk",
+              "sha256": "4ab0e64e401c76e40eefbce1968345ac26c6c0ec96ad0a9b0333dd51d39e4047",
+              "size": 30331744
+            }
+          }
+        },
+        "0.6.0": {
+          "changelog": "<!-- fluxdown:release:begin components=app,extension,server,cli,mobile -->\n<details>\n<summary>📦 下载与安装说明（服务器 / CLI / Android）· 文件校验见 SHA256SUMS.txt</summary>\n\n## 📦 Headless 服务器：直接下载运行（免 Docker）\n\n| 平台 | 资产 |\n|---|---|\n| Windows x64 / ARM64 | `FluxDown-Server-0.6.0-windows-{x64,arm64}.zip` |\n| macOS Intel / Apple Silicon | `FluxDown-Server-0.6.0-macos-{x64,arm64}.tar.gz` |\n| Linux x64 / ARM64（musl 静态链接，任意发行版可用） | `FluxDown-Server-0.6.0-linux-{x64,arm64}.tar.gz` |\n| OpenWrt 软路由（x86_64 / aarch64 各子架构） | `fluxdown-server_0.6.0_<arch>.ipk` + `luci-app-fluxdown_0.6.0_all.ipk` |\n| QNAP NAS（QTS x86_64 / ARM64） | `FluxDown-Server-0.6.0-qnap-{x64,arm64}.qpkg` |\n| 群晖 NAS（DSM 7 / DSM 6，x86_64 / ARM64） | `FluxDown-Server-0.6.0-synology-{dsm7,dsm6}-{x64,arm64}.spk` |\n| 飞牛 fnOS NAS（x86 / ARM） | `FluxDown-Server-0.6.0-fnos-{x64,arm64}.fpk` |\n\n解压后运行 `fluxdown-agent --server`（Windows 为 `fluxdown-agent.exe --server`），浏览器访问 `http://127.0.0.1:17800`。\n**包内两个可执行文件必须放在同一目录**：`fluxdown-agent`（含 Web 控制台，已编译进二进制）与 `fluxdownd`（下载 daemon，由 agent 自动拉起、退出时一并关停），无需附带任何静态资源目录。\n首次启动请在浏览器里完成「初始化 FluxDown Server」向导设置访问密钥（无人值守部署可用 `FLUXDOWN_TOKEN` 预置）。\n\n**OpenWrt**：`opkg install fluxdown-server_*.ipk luci-app-fluxdown_*.ipk`，LuCI「服务 → FluxDown」页管理，Web 界面在 `http://路由器IP:17800`。agent 二进制含完整 Web UI，另附 fluxdownd，需 overlay 空间充足的软路由设备。\n**QNAP**：App Center → 手动安装 `.qpkg`（需在设置中允许安装未经验证的应用），装完点应用图标直达 Web 界面。\n**群晖**：套件中心 → 手动安装 `.spk`（需在「设置 → 信任来源」允许任何发行者）。DSM 7.x 装 `dsm7` 包（以套件专属用户运行），DSM 6.x 装 `dsm6` 包；Intel/AMD 机型选 x64，ARM 机型（rtd1296/rtd1619b 等）选 arm64。装完在套件中心点「打开」直达 Web 界面（端口 17800）。\n**飞牛 fnOS**：应用中心 → 手动安装 `.fpk`；x86 机型选 x64，ARM 机型选 arm64。以专用应用用户 `fluxdown` 运行，默认保存到安装时创建的 `fluxdown` 共享文件夹，其他目录在应用设置「授权目录」中添加。装完点桌面图标直达 Web 界面（端口 17800）。\n\n## 🐳 Headless 服务器：Docker（linux/amd64 · linux/arm64）\n\n```bash\ndocker pull ghcr.io/zerx-lab/fluxdown-server:0.6.0\ndocker run -d -p 17800:17800 -v fluxdown-data:/data \\\n  ghcr.io/zerx-lab/fluxdown-server:0.6.0\n```\n\nCompose 部署见仓库 `docker/docker-compose.yml`。首次打开 Web 界面时按向导设置访问密钥，或用",
+          "updated_at": "2026-10-22T07:14:29Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.0/FluxDown-Server-0.6.0-fnos-x64.fpk",
+              "sha256": "829c7ade2a363a65ba725b95f742f00b49fdddaf957ae50b4efd88208b8af289",
+              "size": 30222476
             }
           }
         }

@@ -2,7 +2,7 @@
 """
 生成/校验本仓库根目录的 fnpack.json（FnDepot V2 规范）。
 
-收录对象：veenyi/Fnos-Hermes-Studio 发布的 fnOS 原生 Hermes Studio FPK。
+收录对象：多个上游项目发布的 fnOS FPK，清单位于 APP_SPECS。
 
 为什么必须自动生成：veenyi 有 auto-update.yml 每天发版，版本号 / size / sha256 每次都变。
 手写 fnpack.json 必然过期，客户端强制校验会因 sha256 不匹配而失败。
@@ -213,7 +213,43 @@ APP_SPECS = [
         "service_port": "8089",
         "keep_versions": KEEP_VERSIONS,
     },
+    {
+        "app_name": "fluxdown",
+        "repo": "zerx-lab/FluxDown",
+        "upstream": "https://github.com/zerx-lab/FluxDown",
+        # FluxDown 官方 release 同时提供 fnOS x64 与 arm64 FPK；按收录要求仅取 x86。
+        "arch_key": "x86",
+        "arch_assets": [
+            {"arch": "x86", "pattern": r"-fnos-x64\.fpk$"},
+        ],
+        "platform": ["x86"],
+        "display_name": "FluxDown Server",
+        "desc": (
+            "FluxDown Server 是基于 Rust 的多协议下载管理器，提供 Web 管理界面、"
+            "HTTP/HTTPS、FTP、BitTorrent、eD2K、HLS 与 DASH 下载，以及 aria2 兼容 API 和 MCP。"
+            "<br/><br/><strong>部署说明：</strong>"
+            "<br/>本条目仅收录官方飞牛 fnOS x86_64 FPK；默认 Web/API 端口为 17800，"
+            "数据保存到应用共享目录。首次打开需使用共享目录中的 FluxDown-setup-code.txt 完成初始化并设置访问密钥。"
+            "请先在可信网络完成初始化，再通过 HTTPS 反向代理提供远程访问。"
+            "<br/><br/><strong>许可与隐私：</strong>上游采用 AGPL-3.0；应用可选 FluxCloud、匿名安装/活跃统计和 CDN 测速网络，"
+            "具体开关与隐私说明以官方文档为准。"
+        ),
+        "categories": ["系统工具"],
+        "icon_url": "https://raw.githubusercontent.com/zerx-lab/FluxDown/main/assets/logo/fluxdown_logo.png",
+        "readme_url": "https://raw.githubusercontent.com/zerx-lab/FluxDown/main/README.zh-CN.md",
+        "bug_report_url": "https://github.com/zerx-lab/FluxDown/issues",
+        "maintainer": "zerx-lab",
+        "maintainer_url": "https://github.com/zerx-lab/FluxDown",
+        "distributor": "zerx-lab",
+        "distributor_url": "https://github.com/zerx-lab/FluxDown",
+        "run_as": "package",
+        "install_type": "",
+        "is_docker": False,
+        "service_port": "17800",
+        "keep_versions": KEEP_VERSIONS,
+    },
 ]
+
 
 # 兼容旧调用点（nas_sync.py / verify_schedule.py 曾直接读这些名字）
 APP_NAME = APP_SPECS[0]["app_name"]
