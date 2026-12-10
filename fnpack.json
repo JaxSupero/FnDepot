@@ -28,7 +28,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8648",
-      "details_updated_at": "2026-12-10T01:47:22+00:00",
+      "details_updated_at": "2026-12-10T16:00:21+00:00",
       "releases": {
         "0.8.40-1": {
           "changelog": "Hermes Studio for fnOS — 稳定版 v0.8.40-1\n\n**打包追踪的上游版本**（由 auto-update.yml 自动对齐）：hermes-web-ui `0.8.40` ｜ hermes-agent `v1.0.0`\n\n## 本次更新（v0.8.40-1）\n- 跟随官方 GitHub Release 预构建产物（EKKOLearnAI/hermes-studio）自动对齐 hermes-web-ui 版本，比 npm 发布更及时。\n- 内置 Hermes Agent 离线源码包（按 NousResearch/hermes-agent 最新 release 标签钉版本），安装时跳过 GitHub git clone，适合 NAS 弱网环境。\n- Agent browser tools + TUI 依赖预装进 FPK，首启跳过后台 npm install，启动更快。\n- bundled node 运行时不入库，CI 用 Node v24 编译含原生 node-pty，安装走离线复制，避免 fnOS 缺 gcc 导致安装卡死。\n- 安装前自动环境检查：Node.js、8648 端口占用、清理残留进程 / IPC socket / PID 文件、修复数据目录属主。\n\n> ⚠️ 若从旧版本升级仍异常，建议先 pkill -9 -f hermes 并卸载旧版后再重装。\n\n## 安装说明\n1. 飞牛应用中心 -> 手动安装 -> 选择本 fpk。\n2. 安装后首次启动会自动在后台安装 Hermes Agent（约 1-3 分钟），请稍候。\n3. 默认监听 8648 端口，点击应用图标在浏览器打开。\n\n固定版本请从本 Release 附件下载 fnos-hermes-studio_v0.8.40-1.fpk；\n最新滚动版见 Release latest。",
@@ -36,8 +36,8 @@
           "packages": {
             "all": {
               "download_url": "https://github.com/veenyi/Fnos-Hermes-Studio/releases/download/v0.8.40-1/fnos-hermes-studio_v0.8.40-1.fpk",
-              "sha256": "db815bff4817af7b81bab0421ec8e14c2c440bf2c6476abc5ec79883bf3e5c77",
-              "size": 599457237
+              "sha256": "297b3c1ce9996fd88780a319e49a14ba4b9e9aaeef267da2922fd8705b1b26ce",
+              "size": 463354801
             }
           }
         },
@@ -166,7 +166,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8648",
-      "details_updated_at": "2026-12-10T01:47:22+00:00",
+      "details_updated_at": "2026-12-10T16:00:21+00:00",
       "releases": {
         "0.8.40-2": {
           "changelog": "- 使用 Hermes 1.0 时，MCP 设置现在能正确显示服务状态和工具数量。你可以查看工具参数，也可以单独重载一个服务。 (#3983)\n- 首次在桌面端启动托管的 Hermes 运行时，Studio 会直接使用随附的依赖，省去一次额外下载。 (#3983)\n- 在当前配置中更改外部技能目录或启停技能后，已有 Ekko 对话从下一条消息起就会使用新设置。移动技能后，对话也能在新目录找到它的配套文件。 (#3981)\n- 打开 Studio 满 30 分钟后，GitHub Star 邀请只显示一次。刷新页面会保留计时，窗口在后台时会等你切回来再显示。 (#3976)\n\n\n---\n\n## fnOS FPK 打包说明\n\n- 原版更新日志来源：[Ekko Studio v0.8.40](https://github.com/EKKOLearnAI/ekko-studio/releases/tag/v0.8.40)。\n- 非官方 Native x86_64 fnOS 分发包；原版 Release 资源与 Node 运行时均经校验和验证。\n- 本 FPK 不单独锁定、安装或自动更新 Hermes Agent；请通过原版 Studio 运行时 / Agent 管理界面安装和更新。\n- 用户配置、凭据和已下载运行时在 FPK 升级时保留。\n- 首次登录使用原版默认账号 admin / 123456，请立即修改密码，勿将默认登录暴露到互联网。\n- CI 冒烟测试不等同于真实 fnOS NAS 安装验证。\n- 原版 Ekko Studio 仍受 BSL 1.1 许可证约束。",
@@ -298,7 +298,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8787",
-      "details_updated_at": "2026-12-10T01:47:22+00:00",
+      "details_updated_at": "2026-12-10T16:00:21+00:00",
       "releases": {
         "1.1.18": {
           "changelog": "抖音 SparkFlow for fnOS（原生部署，非 Docker）\n- FPK version: `1.1.18`\n- Upstream commit: `01c488f658a89677bbd6f1a660f69221530282c4`\n- Upstream date: `2026-11-22`\n\n**更新说明**\n\n上游 1 处改动涉及DouYinSparkFlow/core、DouYinSparkFlow/docs、DouYinSparkFlow/tests（如 Sync Hangzhou production hotfixes into main），详见上游仓库。打包侧：preserve upstream browser engine options in fnOS patch。\n\n---\n仅支持 x86_64；上游许可仅限非商业用途。",
@@ -433,7 +433,7 @@
       "install_type": "",
       "is_docker": true,
       "service_port": "8088",
-      "details_updated_at": "2026-12-10T01:47:22+00:00",
+      "details_updated_at": "2026-12-10T16:00:21+00:00",
       "releases": {
         "1.0.3-b11": {
           "changelog": "### 新增\n- 记忆页可按主题逐层展开记忆树，知识图谱可筛选实体、定位关联节点和查看构建进度。\n- 聊天输入框上方可展开任务进度，即时消息和定时任务也能查看运行轨迹。\n- 定时任务可使用知识库，任务页可按团队查看和管理任务。\n- Codex 支持通过 ChatGPT 账号登录并同步可用模型，ACP 新增内置 Antigravity Runner。\n- 命令行可配置、绑定和诊断消息渠道，Gitea 连接器可查看分支、提交记录和代码差异。\n- CubeSandbox 可按专家或按用户分配沙箱。\n\n### 修复\n- 团队成员连续协作时保留对话上下文，刷新聊天后仍可在最新的待审批卡片上操作。\n- 知识图谱构建中断后可继续，知识库检索只返回已就绪文档的内容。\n- 删除使用已配置存储后端的专家时，会一并清理其专属 CubeSandbox。\n- 修正助手读取二进制附件时的命令提示，以及默认专家处理记忆保存请求的指引。\n- Windows 桌面端升级时显示进度，macOS 服务重启更可靠。\n\n### 变更\n- 主动关心默认沿用记忆提取模型，也可单独设置模型、思考档和超时。生成超时后，若仍适合推送，会再试一次。\n- 升级 `octop-gateway` 至 1.0.7、`octop-harness` 至 1.0.15。\n\n### 安全\n- 限制工作区路径和共享专家资源导出，减少未登录时可见的服务信息。\n- 更新 MCP 连接器配置时保留已保存的密钥，避免被脱敏占位符覆盖。\n\n\n## Downloads\n\nDesktop installers bundle the browser extra only. Desktop control, OCR, and local embedding stay on the Docker full image.\n\n### Windows\n\n#### Desktop installer\n- [64-bit (Recommended)](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-windows-amd64-1.0.3b11.exe) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-windows-arm64-1.0.3b11.exe)\n\n#### Portable\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-portable-windows-amd64-1.0.3b11.zip) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-portable-windows-arm64-1.0.3b11.zip)\n\n### macOS\n\n#### Desktop installer\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-darwin-arm64-1.0.3b11.dmg) | [Intel](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-darwin-amd64-1.0.3b11.dmg)\n\n#### Portable\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-portable-darwin-arm64-1.0.3b11.zip) | [Intel](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-portable-darwin-amd64-1.0.3b11.zip)\n\n### Linux\n\n#### Desktop installer (deb)\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-linux-amd64-",
@@ -569,7 +569,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8089",
-      "details_updated_at": "2026-12-10T01:47:22+00:00",
+      "details_updated_at": "2026-12-10T16:00:21+00:00",
       "releases": {
         "1.0.3-b11": {
           "changelog": "### 新增\n- 记忆页可按主题逐层展开记忆树，知识图谱可筛选实体、定位关联节点和查看构建进度。\n- 聊天输入框上方可展开任务进度，即时消息和定时任务也能查看运行轨迹。\n- 定时任务可使用知识库，任务页可按团队查看和管理任务。\n- Codex 支持通过 ChatGPT 账号登录并同步可用模型，ACP 新增内置 Antigravity Runner。\n- 命令行可配置、绑定和诊断消息渠道，Gitea 连接器可查看分支、提交记录和代码差异。\n- CubeSandbox 可按专家或按用户分配沙箱。\n\n### 修复\n- 团队成员连续协作时保留对话上下文，刷新聊天后仍可在最新的待审批卡片上操作。\n- 知识图谱构建中断后可继续，知识库检索只返回已就绪文档的内容。\n- 删除使用已配置存储后端的专家时，会一并清理其专属 CubeSandbox。\n- 修正助手读取二进制附件时的命令提示，以及默认专家处理记忆保存请求的指引。\n- Windows 桌面端升级时显示进度，macOS 服务重启更可靠。\n\n### 变更\n- 主动关心默认沿用记忆提取模型，也可单独设置模型、思考档和超时。生成超时后，若仍适合推送，会再试一次。\n- 升级 `octop-gateway` 至 1.0.7、`octop-harness` 至 1.0.15。\n\n### 安全\n- 限制工作区路径和共享专家资源导出，减少未登录时可见的服务信息。\n- 更新 MCP 连接器配置时保留已保存的密钥，避免被脱敏占位符覆盖。\n\n\n## Downloads\n\nDesktop installers bundle the browser extra only. Desktop control, OCR, and local embedding stay on the Docker full image.\n\n### Windows\n\n#### Desktop installer\n- [64-bit (Recommended)](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-windows-amd64-1.0.3b11.exe) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-windows-arm64-1.0.3b11.exe)\n\n#### Portable\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-portable-windows-amd64-1.0.3b11.zip) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-portable-windows-arm64-1.0.3b11.zip)\n\n### macOS\n\n#### Desktop installer\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-darwin-arm64-1.0.3b11.dmg) | [Intel](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-darwin-amd64-1.0.3b11.dmg)\n\n#### Portable\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-portable-darwin-arm64-1.0.3b11.zip) | [Intel](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-portable-darwin-amd64-1.0.3b11.zip)\n\n### Linux\n\n#### Desktop installer (deb)\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b11/Octop-desktop-linux-amd64-",
@@ -753,8 +753,19 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "17800",
-      "details_updated_at": "2026-12-10T01:47:22+00:00",
+      "details_updated_at": "2026-12-10T16:00:21+00:00",
       "releases": {
+        "0.6.13": {
+          "changelog": "## 0.6.13 - 2026-12-10\n\n### 🚀 新功能\n- 线程数预设新增 `1`，方便对单连接限速或易风控的站点快速选择单线程下载\n- 桌面端与浏览器扩展支持为 Helium 浏览器注册 Native Messaging 清单\n\n### ✨ 改进\n- 引擎：优化多路径分段调度与自动代理健康评估，联动提升直连/代理探测、CDN 节点池与插件出口路由稳定性\n- 多语言：更新并同步俄语（含 AI 助手界面）及德、西、法、印尼、意、日、韩、荷、波、葡（巴西）、泰、土、乌、越、繁中等全部语言界面翻译\n\n### 🐛 问题修复\n- BitTorrent：修复进度展示误用累计重试字节导致大种子提前虚高到 100% 的问题，并保证首片校验前后的进度单调不回退\n- HLS：修复转封装 MP4 未写入关键帧表（`stss`），导致播放器拖动进度条时花屏、卡顿或无法定位的问题\n- 浏览器接管与中继：修复 App 退出后浏览器中继进程残留占用安装目录（导致 Scoop/便携版无法更新）的问题；扩展跳过浏览器启动补发的历史记录与已中断/缺失文件的下载项，源文件缺失时正确标记任务失败\n- 浏览器扩展：修复全屏播放视频时鼠标静止后悬浮下载按钮不自动收起的问题\n- 桌面端与 Web：修复关闭账户入口后侧边活动栏整条收起导致设置按钮消失的问题，改为仅在可见入口不足 2 个时收起\n- macOS：移除 `UniformTypeIdentifiers` 强链接，恢复 macOS 10.15（Catalina）兼容性\n- RSS 与插件：修复跟随默认目录的 RSS 自动下载任务未触发归档插件的问题；允许文件名包含省略号通过插件输出校验\n- 队列：修复删除当前默认下载队列后未自动切回主队列的问题\n- Android：适配 Android 17 局域网访问运行时权限（修复无法连接 NAS 与发现局域网设备的问题）；固定下载通知排序时间，避免通知卡片在进度刷新时反复跳动\n- iOS：修复长按下载任务预览时因缺少外观环境导致闪退的问题",
+          "updated_at": "2026-12-10T13:53:56Z",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.13/FluxDown-Server-0.6.13-fnos-x64.fpk",
+              "sha256": "35da719ec378ea99150434b4c14588200ba99e56601d27a32a8f44f4ca77275d",
+              "size": 38881002
+            }
+          }
+        },
         "0.6.11": {
           "changelog": "## 0.6.11 - 2026-12-09\n\n### 🚀 新功能\n- 新增游戏模式，系统 CPU 或内存负载过高时自动临时限速，可在设置、状态栏与托盘中切换\n- 支持按域名配置站点 User-Agent 规则，下载与测速按实际请求目的地自动匹配，四端均可管理\n- 浏览器扩展支持代管 POST、blob 与 data 下载并同步进度，重试非 GET 请求前弹出重放风险提示\n- 桌面端支持窗口半透明、系统背景模糊与主窗口背景图，可在设置页「窗口背景」中调整\n- Windows：支持将已完成的文件直接拖出下载列表与进度窗口\n- 云同步支持为 RSS、Webhook 与插件集合单独开启「同时同步凭据」，并提示设备间同步版本差异\n- RSS 订阅源列表支持拖动排序并跨设备同步，新增修改时间展示与排序，订阅侧栏新增右键菜单\n- Webhook 的 Server酱预设支持 Server酱 Max 与 Server酱³ 路由、裸 SendKey 校验与地址预览\n\n### ✨ 改进\n- 桌面端：缩短对话框、下拉菜单与侧边栏动画时长，窗口半透明时浮层保持不透明\n- 桌面端：有新版本时版本按钮直接显示「重启以更新」，并以滚动数字展示下载进度\n- 桌面端：缩短下载表分组标题行并精简任务右键菜单，统一「导出种子文件」文案\n- Firefox 扩展补充弹出窗口快捷键与页面图标，并更新多语言界面翻译\n\n### 🐛 问题修复\n- 修复 BT 任务完成移动失败与重试反复全量校验的问题，清理非法文件名字符并透出失败原因\n- 修复局域网发现未复用 mDNS 浏览器导致的内存泄漏问题\n- 修复 HTTP/FTP 单流下载在首字节前失败时遗留临时文件并占用文件名的问题\n- Windows：修复缺少应用清单导致的启动异常，以及滚轮一次滚动一屏未按实际可见区域换算的问题\n- 桌面端：修复配对与订阅编辑对话框按 Esc 无法关闭、分组列表滚动条高度不准与扩展按钮样式异常\n- 修复 RSS 桌面提醒未按实际新增条目数计数并在同批中重复提醒的问题\n- 修复精确来源的站点请求头 User-Agent 被域名规则或插件覆盖，以及重定向请求头回退异常\n- 修复云同步旧空基线导致丢失集合成员的问题，并在更新检查失败时透出完整错误原因\n- Android：任务图块图标改为跟随分类设置的图标，不再对内置分类写死图标",
           "updated_at": "2026-12-09T09:26:13Z",
@@ -851,17 +862,6 @@
               "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.3/FluxDown-Server-0.6.3-fnos-x64.fpk",
               "sha256": "63af554616292f6a21acef099ef822d5cf2a99d884c12ee9186787f7541a5016",
               "size": 30823191
-            }
-          }
-        },
-        "0.6.2": {
-          "changelog": "## 0.6.2 - 2026-10-24\n\n### 🚀 新功能\n- 新建下载时可根据保存目录自动选择分类，桌面、Web、Android、iOS 行为一致；过长的路径会在中间省略显示\n- 浏览器扩展：开启下载拦截后，浏览器自行处理的下载会在页面内显示提示卡（支持「在文件夹中显示」），页面收不到提示时改用系统通知\n- 插件：Resolver 可在 manifest 中声明 `memoryLimitMb`，为需要处理大量数据的解析器提高内存上限\n- youtube-down 插件升级到 2.0.0，改为插件内自行解析，不再依赖 yt-dlp 组件和外部 JS 运行时\n- 桌面端「关闭窗口」新增 Ctrl+W 备选快捷键\n- POST 任务恢复失败、仅支持 POST 的下载地址等错误提示现已本地化（桌面、Web、Android、iOS）\n- iOS 商店版本对本机和任意远端主机一律不提供 P2P 与插件功能\n\n### 🐛 问题修复\n- 修复接管的 POST 下载在恢复或重试时被改发 HEAD/GET 探测的问题，现在会明确提示失败；遇到仅允许 POST 的地址（405）会立即停止并给出可读错误\n- 修复 Resolver 返回空 `audioUrl`（声明无音轨）时任务下载失败的问题\n- 修复 Windows 上含中文路径的提示音无法播放的问题\n- 修复退出程序后 macOS / Linux 上提示音播放器仍继续播放的问题，单次播放最长 60 秒\n- 修复宽松 / 舒适密度下，任务列表大图标超出选中底色的问题（桌面与 Web）\n- 修复 OpenWrt LuCI 界面语言始终显示为英文的问题\n- 加固 Windows 安装器对旧版全用户安装的卸载等待，静默更新中止后会重新拉起原程序\n- Android 应用内更新改为交由系统安装程序处理，仅在界面可见时拉起安装\n- Web 下载页顶栏的新建按钮改为带悬停提示的图标按钮",
-          "updated_at": "2026-10-24T07:05:59Z",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.2/FluxDown-Server-0.6.2-fnos-x64.fpk",
-              "sha256": "bcc5ecd439b4143e891206143973bbdca11aa8ae49c735bb662fd69a3b14c41a",
-              "size": 30352056
             }
           }
         }
