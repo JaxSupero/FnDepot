@@ -28,7 +28,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8648",
-      "details_updated_at": "2026-12-22T10:00:35+00:00",
+      "details_updated_at": "2026-12-22T17:30:02+00:00",
       "releases": {
         "0.8.48-1": {
           "changelog": "Hermes Studio for fnOS — 稳定版 v0.8.48-1\n\n**打包追踪的上游版本**（由 auto-update.yml 自动对齐）：hermes-web-ui `0.8.48` ｜ hermes-agent `v1.0.8`\n\n## 本次更新（v0.8.48-1）\n- 跟随官方 GitHub Release 预构建产物（EKKOLearnAI/hermes-studio）自动对齐 hermes-web-ui 版本，比 npm 发布更及时。\n- 内置 Hermes Agent 离线源码包（按 NousResearch/hermes-agent 最新 release 标签钉版本），安装时跳过 GitHub git clone，适合 NAS 弱网环境。\n- Agent browser tools + TUI 依赖预装进 FPK，首启跳过后台 npm install，启动更快。\n- bundled node 运行时不入库，CI 用 Node v24 编译含原生 node-pty，安装走离线复制，避免 fnOS 缺 gcc 导致安装卡死。\n- 安装前自动环境检查：Node.js、8648 端口占用、清理残留进程 / IPC socket / PID 文件、修复数据目录属主。\n\n> ⚠️ 若从旧版本升级仍异常，建议先 pkill -9 -f hermes 并卸载旧版后再重装。\n\n## 安装说明\n1. 飞牛应用中心 -> 手动安装 -> 选择本 fpk。\n2. 安装后首次启动会自动在后台安装 Hermes Agent（约 1-3 分钟），请稍候。\n3. 默认监听 8648 端口，点击应用图标在浏览器打开。\n\n固定版本请从本 Release 附件下载 fnos-hermes-studio_v0.8.48-1.fpk；\n最新滚动版见 Release latest。",
@@ -36,8 +36,8 @@
           "packages": {
             "all": {
               "download_url": "https://github.com/veenyi/Fnos-Hermes-Studio/releases/download/v0.8.48-1/fnos-hermes-studio_v0.8.48-1.fpk",
-              "sha256": "d4c2ceeaacabb459c33676374f3d96be5cb52de842757ef2ff6070e52d4802af",
-              "size": 621302152
+              "sha256": "0e4c074074ce8e4ffd6ac29cdcb00e8309bd69809929fede9a531b7c625cc662",
+              "size": 612329076
             }
           }
         },
@@ -166,7 +166,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8648",
-      "details_updated_at": "2026-12-22T10:00:35+00:00",
+      "details_updated_at": "2026-12-22T17:30:02+00:00",
       "releases": {
         "0.8.48-2": {
           "changelog": "- Hermes Runtime 和 Web UI 下载支持断线续传、限流重试及官方源回退，并显示实际来源和重试状态；自定义源不会自动回退。 (#4105)\n- 修复客户端离线时 Hermes 后台任务回传失败可能导致父会话卡住的问题，启动失败后会保留上下文并重试。 (#4093)\n- APIKey 默认上游切换至 ai.api.tm，旧配置启动时备份并迁移，保留密钥及其他服务商配置。 (#4094)\n- Agent 状态会区分 CLI 未安装与 Node 或 npm 缺失，避免显示错误的环境提示。 (#4100)\n- 在支持的系统上收紧 Studio 数据目录权限；权限调整失败会记录警告，启动继续。 (#4086)\n- 更新 axios 和 ws 等依赖，包含安全修复。 (#4103)\n\n\n---\n\n## fnOS FPK 打包说明\n\n- 原版更新日志来源：[Ekko Studio v0.8.48](https://github.com/EKKOLearnAI/ekko-studio/releases/tag/v0.8.48)。\n- 非官方 Native x86_64 fnOS 分发包；原版 Release 资源与 Node 运行时均经校验和验证。\n- 本 FPK 不单独锁定、安装或自动更新 Hermes Agent；请通过原版 Studio 运行时 / Agent 管理界面安装和更新。\n- 用户配置、凭据和已下载运行时在 FPK 升级时保留。\n- 首次登录使用原版默认账号 admin / 123456，请立即修改密码，勿将默认登录暴露到互联网。\n- CI 冒烟测试不等同于真实 fnOS NAS 安装验证。\n- 原版 Ekko Studio 仍受 BSL 1.1 许可证约束。",
@@ -310,7 +310,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8787",
-      "details_updated_at": "2026-12-22T10:00:35+00:00",
+      "details_updated_at": "2026-12-22T17:30:02+00:00",
       "releases": {
         "1.1.18": {
           "changelog": "抖音 SparkFlow for fnOS（原生部署，非 Docker）\n- FPK version: `1.1.18`\n- Upstream commit: `01c488f658a89677bbd6f1a660f69221530282c4`\n- Upstream date: `2026-11-22`\n\n**更新说明**\n\n上游 1 处改动涉及DouYinSparkFlow/core、DouYinSparkFlow/docs、DouYinSparkFlow/tests（如 Sync Hangzhou production hotfixes into main），详见上游仓库。打包侧：preserve upstream browser engine options in fnOS patch。\n\n---\n仅支持 x86_64；上游许可仅限非商业用途。",
@@ -445,7 +445,7 @@
       "install_type": "",
       "is_docker": true,
       "service_port": "8088",
-      "details_updated_at": "2026-12-22T10:00:35+00:00",
+      "details_updated_at": "2026-12-22T17:30:02+00:00",
       "releases": {
         "1.0.3-b14": {
           "changelog": "### 新增\r\n- 会话列表和历史显示执行失败、停止及迭代上限。异常轮次也写入用量账本和已启用的轨迹。支持原生断点恢复的 Harness 可在模型中断后从最新断点继续。专家高级设置中的“每轮自动续跑次数”默认为 0。\r\n- 知识库按父段索引子段：带标题的条目、同级列表和操作步骤保留父段边界，检索复用组内最高分和命中子段引用。文档预览显示父段、分组依据和可展开的子段原文。已有索引仍能读取，重建索引后生效。\r\n\r\n### 修复\r\n- 应用内升级后，更新页会显示实际已安装版本；不会再继续提示升级到同一版本并报「必须高于已安装版本」。\r\n- 远程浏览器画面按 object-fit 内容区域映射点击坐标，画面留白时也能点到正确位置。\r\n- 浏览器截图和快照写入各专家工作区的 `outbound/screenshots`，并拒绝越出工作区的路径。\r\n- 导入稀疏 XLSX 时不再把空行补齐到工作表声明的最大列宽，避免知识库导入被拖慢。\r\n\r\n\r\n## Downloads\r\n\r\nDesktop installers bundle the browser extra only. Desktop control, OCR, and local embedding stay on the Docker full image.\r\n\r\n### Windows\r\n\r\n#### Desktop installer\r\n- [64-bit (Recommended)](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-windows-amd64-1.0.3b14.exe) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-windows-arm64-1.0.3b14.exe)\r\n\r\n#### Portable\r\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-portable-windows-amd64-1.0.3b14.zip) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-portable-windows-arm64-1.0.3b14.zip)\r\n\r\n### macOS\r\n\r\n#### Desktop installer\r\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-darwin-arm64-1.0.3b14.dmg) | [Intel](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-darwin-amd64-1.0.3b14.dmg)\r\n\r\n#### Portable\r\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-portable-darwin-arm64-1.0.3b14.zip) | [Intel](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-portable-darwin-amd64-1.0.3b14.zip)\r\n\r\n### Linux\r\n\r\n#### Desktop installer (deb)\r\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-linux-amd64-1.0.3b14.deb) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-linux-arm64-1.0.3b14.deb)\r\n\r\n#### rpm\r\n- [amd64](https://github.com/TencentCloud/Octop/rele",
@@ -581,7 +581,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8089",
-      "details_updated_at": "2026-12-22T10:00:35+00:00",
+      "details_updated_at": "2026-12-22T17:30:02+00:00",
       "releases": {
         "1.0.3-b14": {
           "changelog": "### 新增\r\n- 会话列表和历史显示执行失败、停止及迭代上限。异常轮次也写入用量账本和已启用的轨迹。支持原生断点恢复的 Harness 可在模型中断后从最新断点继续。专家高级设置中的“每轮自动续跑次数”默认为 0。\r\n- 知识库按父段索引子段：带标题的条目、同级列表和操作步骤保留父段边界，检索复用组内最高分和命中子段引用。文档预览显示父段、分组依据和可展开的子段原文。已有索引仍能读取，重建索引后生效。\r\n\r\n### 修复\r\n- 应用内升级后，更新页会显示实际已安装版本；不会再继续提示升级到同一版本并报「必须高于已安装版本」。\r\n- 远程浏览器画面按 object-fit 内容区域映射点击坐标，画面留白时也能点到正确位置。\r\n- 浏览器截图和快照写入各专家工作区的 `outbound/screenshots`，并拒绝越出工作区的路径。\r\n- 导入稀疏 XLSX 时不再把空行补齐到工作表声明的最大列宽，避免知识库导入被拖慢。\r\n\r\n\r\n## Downloads\r\n\r\nDesktop installers bundle the browser extra only. Desktop control, OCR, and local embedding stay on the Docker full image.\r\n\r\n### Windows\r\n\r\n#### Desktop installer\r\n- [64-bit (Recommended)](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-windows-amd64-1.0.3b14.exe) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-windows-arm64-1.0.3b14.exe)\r\n\r\n#### Portable\r\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-portable-windows-amd64-1.0.3b14.zip) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-portable-windows-arm64-1.0.3b14.zip)\r\n\r\n### macOS\r\n\r\n#### Desktop installer\r\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-darwin-arm64-1.0.3b14.dmg) | [Intel](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-darwin-amd64-1.0.3b14.dmg)\r\n\r\n#### Portable\r\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-portable-darwin-arm64-1.0.3b14.zip) | [Intel](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-portable-darwin-amd64-1.0.3b14.zip)\r\n\r\n### Linux\r\n\r\n#### Desktop installer (deb)\r\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-linux-amd64-1.0.3b14.deb) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b14/Octop-desktop-linux-arm64-1.0.3b14.deb)\r\n\r\n#### rpm\r\n- [amd64](https://github.com/TencentCloud/Octop/rele",
@@ -765,7 +765,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "17800",
-      "details_updated_at": "2026-12-22T10:00:35+00:00",
+      "details_updated_at": "2026-12-22T17:30:02+00:00",
       "releases": {
         "0.6.14": {
           "changelog": "## 0.6.14 - 2026-12-11\n\n### ✨ 改进\n\n- 桌面端和网页版的活动栏现在可以移动或隐藏「下载」和「设置」。只留一个入口时，点它就会自动收起活动栏。\n\n### 🐛 问题修复\n\n- 浏览器页面生成的临时下载链接失败时，任务会提示回到原页面重新下载，并隐藏无效的「重试」和「继续」按钮。\n- 如果浏览器下载的文件在 FluxDown 接管前已被移走或删除，扩展不会再提示切回浏览器下载。",
