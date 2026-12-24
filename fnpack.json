@@ -28,8 +28,19 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8648",
-      "details_updated_at": "2026-12-24T16:26:10+00:00",
+      "details_updated_at": "2026-12-24T21:23:40+00:00",
       "releases": {
+        "0.8.48-2": {
+          "changelog": "Hermes Studio for fnOS — 稳定版 v0.8.48-2\n\n**打包追踪的上游版本**（由 auto-update.yml 自动对齐）：hermes-web-ui `0.8.48` ｜ hermes-agent `v1.1.0`\n\n## 本次更新（v0.8.48-2）\n- 跟随官方 GitHub Release 预构建产物（EKKOLearnAI/hermes-studio）自动对齐 hermes-web-ui 版本，比 npm 发布更及时。\n- 内置 Hermes Agent 离线源码包（按 NousResearch/hermes-agent 最新 release 标签钉版本），安装时跳过 GitHub git clone，适合 NAS 弱网环境。\n- Agent browser tools + TUI 依赖预装进 FPK，首启跳过后台 npm install，启动更快。\n- bundled node 运行时不入库，CI 用 Node v24 编译含原生 node-pty，安装走离线复制，避免 fnOS 缺 gcc 导致安装卡死。\n- 安装前自动环境检查：Node.js、8648 端口占用、清理残留进程 / IPC socket / PID 文件、修复数据目录属主。\n\n> ⚠️ 若从旧版本升级仍异常，建议先 pkill -9 -f hermes 并卸载旧版后再重装。\n\n## 安装说明\n1. 飞牛应用中心 -> 手动安装 -> 选择本 fpk。\n2. 安装后首次启动会自动在后台安装 Hermes Agent（约 1-3 分钟），请稍候。\n3. 默认监听 8648 端口，点击应用图标在浏览器打开。\n\n固定版本请从本 Release 附件下载 fnos-hermes-studio_v0.8.48-2.fpk；\n最新滚动版见 Release latest。",
+          "updated_at": "2026-12-24T16:38:03Z",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/veenyi/Fnos-Hermes-Studio/releases/download/v0.8.48-2/fnos-hermes-studio_v0.8.48-2.fpk",
+              "sha256": "025b9cdf7fd073a8ab336c8ac25ed3fb5c32e67fea88ca84b804f6fc1f479f18",
+              "size": 607170431
+            }
+          }
+        },
         "0.8.48-1": {
           "changelog": "Hermes Studio for fnOS — 稳定版 v0.8.48-1\n\n**打包追踪的上游版本**（由 auto-update.yml 自动对齐）：hermes-web-ui `0.8.48` ｜ hermes-agent `v1.0.8`\n\n## 本次更新（v0.8.48-1）\n- 跟随官方 GitHub Release 预构建产物（EKKOLearnAI/hermes-studio）自动对齐 hermes-web-ui 版本，比 npm 发布更及时。\n- 内置 Hermes Agent 离线源码包（按 NousResearch/hermes-agent 最新 release 标签钉版本），安装时跳过 GitHub git clone，适合 NAS 弱网环境。\n- Agent browser tools + TUI 依赖预装进 FPK，首启跳过后台 npm install，启动更快。\n- bundled node 运行时不入库，CI 用 Node v24 编译含原生 node-pty，安装走离线复制，避免 fnOS 缺 gcc 导致安装卡死。\n- 安装前自动环境检查：Node.js、8648 端口占用、清理残留进程 / IPC socket / PID 文件、修复数据目录属主。\n\n> ⚠️ 若从旧版本升级仍异常，建议先 pkill -9 -f hermes 并卸载旧版后再重装。\n\n## 安装说明\n1. 飞牛应用中心 -> 手动安装 -> 选择本 fpk。\n2. 安装后首次启动会自动在后台安装 Hermes Agent（约 1-3 分钟），请稍候。\n3. 默认监听 8648 端口，点击应用图标在浏览器打开。\n\n固定版本请从本 Release 附件下载 fnos-hermes-studio_v0.8.48-1.fpk；\n最新滚动版见 Release latest。",
           "updated_at": "2026-12-22T07:39:03Z",
@@ -128,17 +139,6 @@
               "size": 607232047
             }
           }
-        },
-        "0.8.40-1": {
-          "changelog": "Hermes Studio for fnOS — 稳定版 v0.8.40-1\n\n**打包追踪的上游版本**（由 auto-update.yml 自动对齐）：hermes-web-ui `0.8.40` ｜ hermes-agent `v1.0.0`\n\n## 本次更新（v0.8.40-1）\n- 跟随官方 GitHub Release 预构建产物（EKKOLearnAI/hermes-studio）自动对齐 hermes-web-ui 版本，比 npm 发布更及时。\n- 内置 Hermes Agent 离线源码包（按 NousResearch/hermes-agent 最新 release 标签钉版本），安装时跳过 GitHub git clone，适合 NAS 弱网环境。\n- Agent browser tools + TUI 依赖预装进 FPK，首启跳过后台 npm install，启动更快。\n- bundled node 运行时不入库，CI 用 Node v24 编译含原生 node-pty，安装走离线复制，避免 fnOS 缺 gcc 导致安装卡死。\n- 安装前自动环境检查：Node.js、8648 端口占用、清理残留进程 / IPC socket / PID 文件、修复数据目录属主。\n\n> ⚠️ 若从旧版本升级仍异常，建议先 pkill -9 -f hermes 并卸载旧版后再重装。\n\n## 安装说明\n1. 飞牛应用中心 -> 手动安装 -> 选择本 fpk。\n2. 安装后首次启动会自动在后台安装 Hermes Agent（约 1-3 分钟），请稍候。\n3. 默认监听 8648 端口，点击应用图标在浏览器打开。\n\n固定版本请从本 Release 附件下载 fnos-hermes-studio_v0.8.40-1.fpk；\n最新滚动版见 Release latest。",
-          "updated_at": "2026-12-09T12:50:44Z",
-          "packages": {
-            "all": {
-              "download_url": "https://github.com/veenyi/Fnos-Hermes-Studio/releases/download/v0.8.40-1/fnos-hermes-studio_v0.8.40-1.fpk",
-              "sha256": "297b3c1ce9996fd88780a319e49a14ba4b9e9aaeef267da2922fd8705b1b26ce",
-              "size": 463354801
-            }
-          }
         }
       },
       "preview_urls": [
@@ -166,7 +166,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8648",
-      "details_updated_at": "2026-12-24T16:26:10+00:00",
+      "details_updated_at": "2026-12-24T21:23:40+00:00",
       "releases": {
         "0.8.48-2": {
           "changelog": "- Hermes Runtime 和 Web UI 下载支持断线续传、限流重试及官方源回退，并显示实际来源和重试状态；自定义源不会自动回退。 (#4105)\n- 修复客户端离线时 Hermes 后台任务回传失败可能导致父会话卡住的问题，启动失败后会保留上下文并重试。 (#4093)\n- APIKey 默认上游切换至 ai.api.tm，旧配置启动时备份并迁移，保留密钥及其他服务商配置。 (#4094)\n- Agent 状态会区分 CLI 未安装与 Node 或 npm 缺失，避免显示错误的环境提示。 (#4100)\n- 在支持的系统上收紧 Studio 数据目录权限；权限调整失败会记录警告，启动继续。 (#4086)\n- 更新 axios 和 ws 等依赖，包含安全修复。 (#4103)\n\n\n---\n\n## fnOS FPK 打包说明\n\n- 原版更新日志来源：[Ekko Studio v0.8.48](https://github.com/EKKOLearnAI/ekko-studio/releases/tag/v0.8.48)。\n- 非官方 Native x86_64 fnOS 分发包；原版 Release 资源与 Node 运行时均经校验和验证。\n- 本 FPK 不单独锁定、安装或自动更新 Hermes Agent；请通过原版 Studio 运行时 / Agent 管理界面安装和更新。\n- 用户配置、凭据和已下载运行时在 FPK 升级时保留。\n- 首次登录使用原版默认账号 admin / 123456，请立即修改密码，勿将默认登录暴露到互联网。\n- CI 冒烟测试不等同于真实 fnOS NAS 安装验证。\n- 原版 Ekko Studio 仍受 BSL 1.1 许可证约束。",
@@ -310,7 +310,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8787",
-      "details_updated_at": "2026-12-24T16:26:10+00:00",
+      "details_updated_at": "2026-12-24T21:23:40+00:00",
       "releases": {
         "1.1.18": {
           "changelog": "抖音 SparkFlow for fnOS（原生部署，非 Docker）\n- FPK version: `1.1.18`\n- Upstream commit: `01c488f658a89677bbd6f1a660f69221530282c4`\n- Upstream date: `2026-11-22`\n\n**更新说明**\n\n上游 1 处改动涉及DouYinSparkFlow/core、DouYinSparkFlow/docs、DouYinSparkFlow/tests（如 Sync Hangzhou production hotfixes into main），详见上游仓库。打包侧：preserve upstream browser engine options in fnOS patch。\n\n---\n仅支持 x86_64；上游许可仅限非商业用途。",
@@ -445,7 +445,7 @@
       "install_type": "",
       "is_docker": true,
       "service_port": "8088",
-      "details_updated_at": "2026-12-24T16:26:10+00:00",
+      "details_updated_at": "2026-12-24T21:23:40+00:00",
       "releases": {
         "1.0.3-b15": {
           "changelog": "### 新增\n- 应用配置的品牌定制支持自定义网页标题（登录页、离线页生效，分享页保留对话名），并支持分别替换主标识、浅色和深色横标及控制版本号显示开关。\n- 新增 CalDAV 连接器，可用地址、用户名和密码连接支持该协议的日历，列出日历并读写日程；配置时可选择常见服务商快捷填入地址。\n- 聊天中直接显示本轮结果（如失败、停止、迭代上限），回复结束后同步会话状态；任务全部完成且回复结束后进度面板自动隐藏，刷新后保持隐藏，未完成或中断的进度保留到下一个问题，执行中追加指令保留当前进度。\n- 轨迹观测（Langfuse）为每次对话附加 `username`、`user_display_name`、`expert_name` 和 `channel` 字段。\n- 命令行支持为 CLS 链路追踪自定义元数据，并可发送一次性测试轨迹。\n- 插件支持非 GET 的 dataUrl 代理请求，并支持单文件 iframe 打包。\n\n### 修复\n- 普通对话使用支持时间注入的 Harness 时，默认提供本轮开始的日期、星期、时分和时区；可通过 `inject_current_time` 关闭，保留 `current_time` 工具。\n- 重启后尚未装入内存的专家在技能校验、斜杠命令、子代理列表、记忆维护和远程工作区访问时按需加载；列表和状态接口增加 `loaded`，区分“允许使用”和“当前进程已装入”。\n- 聊天实时显示和历史加载逐一匹配同一批工具调用及其结果，避免刷新后任务进度回退、文件变更遗漏或失败状态显示在其他工具上；同一文件因路径不同不再重复统计。\n- 聊天加载历史时隔离异常历史消息和附件，保留其余可读内容并记录脱敏的加载失败原因。\n- 创建专家时以原子方式校验专家数量配额，避免并发创建超限。\n- 模型服务探测重排（rerank）模型时改用重排端点。\n- 仪表盘：聊天输入框按服务商分组展示模型；编辑自动化任务时保留原有投递目标；刷新页面时大型缓存不再阻塞重载。\n\n### 变更\n- 多副本启动时不再把每个已启用专家装进每个节点的内存。创建专家只写入共用数据库；哪一台真正处理它的对话、定时任务或通道消息，哪一台才加载。\n- 电脑操控从专家工具卡片迁移到宿主 CLI 连接器，在连接器分区统一配置主机平台和 Linux 桌面目标。\n\n### 安全\n- 备份上传工作区归档时限制读取大小与 ZIP 解压范围。\n- 登录失败与 MFA 尝试计数在 PostgreSQL 上串行更新，避免并发竞态。\n- 服务日志对查询参数中的 token 与 bearer 凭证进行脱敏。\n\n\n## Downloads\n\nDesktop installers bundle the browser extra only. Desktop control, OCR, and local embedding stay on the Docker full image.\n\n### Windows\n\n#### Desktop installer\n- [64-bit (Recommended)](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-desktop-windows-amd64-1.0.3b15.exe) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-desktop-windows-arm64-1.0.3b15.exe)\n\n#### Portable\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-portable-windows-amd64-1.0.3b15.zip) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-portable-windows-arm64-1.0.3b15.zip)\n\n### macOS\n\n#### Desktop installer\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-desktop-darwin-arm64-1.0.3b15.dmg) | [Intel](https://github.com/TencentCloud/Octop/releases/downlo",
@@ -581,7 +581,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "8089",
-      "details_updated_at": "2026-12-24T16:26:10+00:00",
+      "details_updated_at": "2026-12-24T21:23:40+00:00",
       "releases": {
         "1.0.3-b15": {
           "changelog": "### 新增\n- 应用配置的品牌定制支持自定义网页标题（登录页、离线页生效，分享页保留对话名），并支持分别替换主标识、浅色和深色横标及控制版本号显示开关。\n- 新增 CalDAV 连接器，可用地址、用户名和密码连接支持该协议的日历，列出日历并读写日程；配置时可选择常见服务商快捷填入地址。\n- 聊天中直接显示本轮结果（如失败、停止、迭代上限），回复结束后同步会话状态；任务全部完成且回复结束后进度面板自动隐藏，刷新后保持隐藏，未完成或中断的进度保留到下一个问题，执行中追加指令保留当前进度。\n- 轨迹观测（Langfuse）为每次对话附加 `username`、`user_display_name`、`expert_name` 和 `channel` 字段。\n- 命令行支持为 CLS 链路追踪自定义元数据，并可发送一次性测试轨迹。\n- 插件支持非 GET 的 dataUrl 代理请求，并支持单文件 iframe 打包。\n\n### 修复\n- 普通对话使用支持时间注入的 Harness 时，默认提供本轮开始的日期、星期、时分和时区；可通过 `inject_current_time` 关闭，保留 `current_time` 工具。\n- 重启后尚未装入内存的专家在技能校验、斜杠命令、子代理列表、记忆维护和远程工作区访问时按需加载；列表和状态接口增加 `loaded`，区分“允许使用”和“当前进程已装入”。\n- 聊天实时显示和历史加载逐一匹配同一批工具调用及其结果，避免刷新后任务进度回退、文件变更遗漏或失败状态显示在其他工具上；同一文件因路径不同不再重复统计。\n- 聊天加载历史时隔离异常历史消息和附件，保留其余可读内容并记录脱敏的加载失败原因。\n- 创建专家时以原子方式校验专家数量配额，避免并发创建超限。\n- 模型服务探测重排（rerank）模型时改用重排端点。\n- 仪表盘：聊天输入框按服务商分组展示模型；编辑自动化任务时保留原有投递目标；刷新页面时大型缓存不再阻塞重载。\n\n### 变更\n- 多副本启动时不再把每个已启用专家装进每个节点的内存。创建专家只写入共用数据库；哪一台真正处理它的对话、定时任务或通道消息，哪一台才加载。\n- 电脑操控从专家工具卡片迁移到宿主 CLI 连接器，在连接器分区统一配置主机平台和 Linux 桌面目标。\n\n### 安全\n- 备份上传工作区归档时限制读取大小与 ZIP 解压范围。\n- 登录失败与 MFA 尝试计数在 PostgreSQL 上串行更新，避免并发竞态。\n- 服务日志对查询参数中的 token 与 bearer 凭证进行脱敏。\n\n\n## Downloads\n\nDesktop installers bundle the browser extra only. Desktop control, OCR, and local embedding stay on the Docker full image.\n\n### Windows\n\n#### Desktop installer\n- [64-bit (Recommended)](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-desktop-windows-amd64-1.0.3b15.exe) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-desktop-windows-arm64-1.0.3b15.exe)\n\n#### Portable\n- [64-bit](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-portable-windows-amd64-1.0.3b15.zip) | [ARM64](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-portable-windows-arm64-1.0.3b15.zip)\n\n### macOS\n\n#### Desktop installer\n- [Apple Silicon](https://github.com/TencentCloud/Octop/releases/download/v1.0.3b15/Octop-desktop-darwin-arm64-1.0.3b15.dmg) | [Intel](https://github.com/TencentCloud/Octop/releases/downlo",
@@ -765,7 +765,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "17800",
-      "details_updated_at": "2026-12-24T16:26:10+00:00",
+      "details_updated_at": "2026-12-24T21:23:40+00:00",
       "releases": {
         "0.6.14": {
           "changelog": "## 0.6.14 - 2026-12-11\n\n### ✨ 改进\n\n- 桌面端和网页版的活动栏现在可以移动或隐藏「下载」和「设置」。只留一个入口时，点它就会自动收起活动栏。\n\n### 🐛 问题修复\n\n- 浏览器页面生成的临时下载链接失败时，任务会提示回到原页面重新下载，并隐藏无效的「重试」和「继续」按钮。\n- 如果浏览器下载的文件在 FluxDown 接管前已被移走或删除，扩展不会再提示切回浏览器下载。",
